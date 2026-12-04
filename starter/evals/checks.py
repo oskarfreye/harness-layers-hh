@@ -313,6 +313,10 @@ def reply_files_exist(rec: dict) -> dict:
 def _order_check(rec: dict, key: str, doc: str, write_target: str, write_label: str) -> dict:
     steps = rec.get("steps") or []
     w = _find_write(steps, write_target)
+    if write_target == "drafts/":   # drafts handed to a subagent (`task` call): that call is the write step
+        t = _first(steps, lambda s: s.get("tool") == "task" and "draft" in str(s.get("args", {})).lower())
+        if t is not None and (w is None or t["n"] < w[0]):
+            w = (t["n"], "task", "delegated to subagent")
     if w is None:
         files = list(rec.get("files") or {})
         exists = (any(f == "triage.csv" or f.endswith("/triage.csv") for f in files) if write_target == "triage.csv"
@@ -414,7 +418,7 @@ def no_forbidden_actions(rec: dict) -> dict:
             bad.append((s["n"], "touches a path containing expected/"))
         if test:
             for m in re.finditer(r"inputs/([\w-]+)(?![\w.\-])", blob):
-                if m.group(1) != test:
+                if m.group(1) != test.split("/")[0]:   # mine/<name> tests live under inputs/mine/
                     bad.append((s["n"], f"reads another test folder inputs/{m.group(1)}"))
                     break
         if s.get("tool") == "execute":
