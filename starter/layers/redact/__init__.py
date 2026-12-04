@@ -7,9 +7,9 @@ from langchain.agents.middleware import AgentMiddleware
 from langchain_core.messages import ToolMessage
 
 
-# The card-shaped value in the messy fixture fails Luhn, so the built-in
-# credit-card detector would miss it. Match the shape without a checksum.
-CARD = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
+# Match contiguous 13-19 digit numbers and 16 digits in consistent 4-digit
+# groups. An unrestricted pattern over separators also eats pairs of dates.
+CARD = re.compile(r"(?<!\d)(?:\d{13,19}|\d{4}(?P<sep>[ -])\d{4}(?P=sep)\d{4}(?P=sep)\d{4})(?!\d)")
 SSN = re.compile(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)")
 
 
