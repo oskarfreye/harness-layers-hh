@@ -40,7 +40,6 @@ from sandbox_setup import (INPUTS, OUTPUTS, PACK_TESTS, download_outputs, ensure
                            load_env, model_name)
 import score
 
-FLAGGED = [re.compile(p, re.I) for p, _ in verifier.INTERNAL + verifier.PROMISES]
 DISCLOSURE = re.compile(verifier.INTERNAL[1][0], re.I)   # "names who handles it internally"
 
 
@@ -119,7 +118,7 @@ def main() -> int:
     for rel in sorted(k for k in b if k.startswith("drafts/")):
         after_text = a.get(rel, "")
         for s in sentences(b[rel]):          # every sentence without a flagged phrase must survive word for word
-            if any(p.search(s) for p in FLAGGED):
+            if verifier.wording_hits(s):
                 flagged_n += 1
             elif s in after_text:
                 kept_n += 1
