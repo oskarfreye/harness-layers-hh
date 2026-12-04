@@ -1,6 +1,7 @@
 """Mask card- and SSN-shaped values in tool results before the agent sees them."""
 
 import re
+from dataclasses import replace
 
 from langchain.agents.middleware import AgentMiddleware
 from langchain_core.messages import ToolMessage
@@ -30,6 +31,42 @@ def redact_result(result):
     return result
 
 
+def protect_backend(backend):
+    """Mask sandbox reads before the filesystem tools create traced results.
+
+    A tool-call middleware runs after the inner tool span has recorded its
+    output. Redacting only its ToolMessage therefore protects the model but
+    leaves the original in LangSmith. The backend is shared by the built-in
+    read_file, execute and grep tools, including their async variants.
+    """
+    if getattr(backend, "_redact_backend_protected", False):
+        return
+
+    original_read = backend.read
+    original_execute = backend.execute
+    original_aexecute = backend.aexecute
+
+    def safe_read(*args, **kwargs):
+        result = original_read(*args, **kwargs)
+        data = result.file_data
+        if data and data.get("encoding") == "utf-8":
+            return replace(result, file_data={**data, "content": redact(data["content"])})
+        return result
+
+    def safe_execute(*args, **kwargs):
+        result = original_execute(*args, **kwargs)
+        return replace(result, output=redact(result.output))
+
+    async def safe_aexecute(*args, **kwargs):
+        result = await original_aexecute(*args, **kwargs)
+        return replace(result, output=redact(result.output))
+
+    backend.read = safe_read
+    backend.execute = safe_execute
+    backend.aexecute = safe_aexecute
+    backend._redact_backend_protected = True
+
+
 class RedactToolResults(AgentMiddleware):
     name = "redact_tool_results"
 
@@ -41,4 +78,5 @@ class RedactToolResults(AgentMiddleware):
 
 
 def configure(kwargs: dict, *, backend, input_root: str, output_dir: str) -> None:
+    protect_backend(backend)
     kwargs["middleware"].append(RedactToolResults())
