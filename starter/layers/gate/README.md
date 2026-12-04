@@ -30,9 +30,22 @@ GATE_SABOTAGE=1 LABEL=gate-enforce-sabotage ./run.sh gate messy                 
 
 Measured results and how to read them: `HACKATHON.md`, section Results.
 
+## Acceptance test: repair the real failing batch
+
+```bash
+cd starter
+uv run python -m layers.gate.replay layers/gate/evidence/baseline-01a2423d messy   # ends with ACCEPTANCE: PASS
+```
+
+`evidence/baseline-01a2423d/before/` is the baseline run's output, as saved: all 10 drafts name the internal team. The replay uploads it to a fresh sandbox folder, runs the gate, and writes `after/`, `diff.patch` and `REPORT.md`. It passes when the verifier passes, no draft names the internal team, `triage.csv` is byte-identical, tier accuracy is unchanged, and every draft sentence without a flagged phrase is in `after/` word for word.
+
+Measured (run `d341f95e-c39b-465e-8052-e9da138bc19e`): 10 of 10 drafts → 0 of 10; `triage.csv`, `summary.json`, `briefing.md` identical; 110 of 110 unflagged sentences kept; one sentence rewritten per draft; 117,964 tokens, 9 model calls, 42 s.
+
+The repair agent starts with a fresh context: the gate's failure message, not the original conversation.
+
 ## Still weak
 
 - The wording check is a keyword list. It flagged "within 60 days" in a draft; whether that sentence was a promise needs a person.
 - It reads the whole draft file, so an internal note inside a draft fails it. `score.py` ignores such notes.
-- A repair round is expensive, because the whole conversation is sent again: the run with one repair round used 1.0 M tokens more than the run without. A repair subagent with a fresh context would be cheaper.
+- A repair round inside a run is expensive, because the whole conversation is sent again: the run with one repair round used 1.0 M tokens more than the run without. The replay, with a fresh context, repaired 10 drafts for 0.12 M. The gate does not yet hand the repair to a fresh-context subagent inside a run. A repair subagent with a fresh context would be cheaper.
 - It checks two policy rules that need no judgement (R4, R2c). A wrong E1 or E3 passes.
