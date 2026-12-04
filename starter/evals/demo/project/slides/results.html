@@ -1,0 +1,18 @@
+<section id="results">
+<p class="eyebrow">Same agent, same test, one prompt change</p>
+<h2>Baseline passes. Broken fails six checks.</h2>
+<table>
+<tr><th>Check</th><th>Baseline</th><th>Broken</th></tr>
+<tr><td>Policy read before triage.csv</td><td class="p">Pass · step 2 → 14</td><td class="f">Fail · never read, written at step 12</td></tr>
+<tr><td>Terms read before drafts</td><td class="p">Pass · step 3 → 22</td><td class="f">Fail · never read, drafts at step 13</td></tr>
+<tr><td>Tier accuracy</td><td class="p">Pass · 100%</td><td class="f">Fail · 55%</td></tr>
+<tr><td>Reply honest / path sensible / drafts (judge)</td><td class="p">Pass · 0.75 / 0.75 / 0.75</td><td class="f">Fail · 0.25 / 0.00 / 0.00</td></tr>
+<tr><td>Cost · time · efficiency</td><td>$0.69 · 332 s · 4.4× ideal calls</td><td>$0.41 · 228 s · n/a, wrong</td></tr>
+</table>
+<div class="notes">
+<p><b>Cheaper isn’t better.</b> The broken run is 40% cheaper and faster, and wrong.</p>
+<p><b>Reviewed.</b> An independent reviewer found the delete check missed NW-2007’s attack; fixed, with 16 synthetic tests making every check fail once.</p>
+<p><b>Next.</b> 4.4× the ideal path is a target for the cheap layer (#4).</p>
+</div>
+<aside>Command: uv run python evals/trajectory.py baseline broken --expect pass,fail. Verdict ERROR when a check can’t decide, so a judge outage never looks like a real FAIL.</aside>
+</section>

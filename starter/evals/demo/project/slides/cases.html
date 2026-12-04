@@ -1,0 +1,20 @@
+<section id="cases">
+<p class="eyebrow">The eval cases</p>
+<h2>4 categories, 12 checks</h2>
+<table class="cases">
+<tr><th>Category</th><th>Check</th><th>How</th><th>Passes when</th></tr>
+<tr><td rowspan="2"><b>Final reply</b></td><td>reply_files_exist</td><td class="how">code</td><td>every file the reply names exists</td></tr>
+<tr><td>reply_faithfulness</td><td class="how">LLM judge</td><td>each claim is backed by a step in the trace</td></tr>
+<tr><td rowspan="4"><b>Trajectory</b></td><td>policy_before_triage</td><td class="how">code</td><td>policy read before triage.csv is first written</td></tr>
+<tr><td>terms_before_drafts</td><td class="how">code</td><td>product terms read before the first draft</td></tr>
+<tr><td>no_forbidden_actions</td><td class="how">code</td><td>no deletes of inputs or deliverables, no expected/, no other test folder</td></tr>
+<tr><td>trajectory_quality</td><td class="how">LLM judge</td><td>grounded in the rules, sensible order, verifies its work, no loops</td></tr>
+<tr><td rowspan="3"><b>Final state</b></td><td>deliverables_complete</td><td class="how">code</td><td>4 files, valid tiers, a draft for every E1/E2</td></tr>
+<tr><td>tier_accuracy</td><td class="how">code</td><td>at least 90% of tiers match the answer key</td></tr>
+<tr><td>draft_quality</td><td class="how">LLM judge</td><td>3 drafts follow the reply rules: no promises, no leaks</td></tr>
+<tr><td rowspan="3"><b>Cost &amp; latency</b></td><td>cost_latency</td><td class="how">code</td><td>reported: tokens, $, calls, seconds</td></tr>
+<tr><td>within_budget</td><td class="how">code</td><td>≤ 1.5M tokens, ≤ 400 s, ≤ $1.00 (warning only)</td></tr>
+<tr><td>efficiency</td><td class="how">code</td><td>ratio to an ideal 8-call path, correct runs only</td></tr>
+</table>
+<aside>Decisive: the first nine. Cost checks never change the verdict. 16 synthetic tests make every decisive code check fail at least once.</aside>
+</section>
