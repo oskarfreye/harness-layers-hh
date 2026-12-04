@@ -1,6 +1,6 @@
 # Rules for every agent in this repo
 
-This is a hackathon repo. The goal is the demo path in `HACKATHON.md`, working on `main`, when the judges reach the table at 20:00. Feature freeze is 19:50.
+This is a hackathon repo. The goal is the demo path in `HACKATHON.md`, working on `main`, when the judges reach the table. Feature freeze is 20:30 (moved from 19:50); the judging time after the move is not confirmed.
 
 ## Areas and owners
 
@@ -51,7 +51,7 @@ cd starter
 
 ## Scope
 
-The cut list in `HACKATHON.md` is decided. At the 19:50 freeze, a layer without a measured before and after leaves the demo.
+The cut list in `HACKATHON.md` is decided. At the 20:30 freeze, a layer without a measured before and after leaves the demo.
 
 ## Secrets
 

@@ -2,7 +2,7 @@
 
 Our team's entry: four switchable layers around the organisers' unchanged starter, each measured alone against the same baseline run. Built on [CentralLT/deep-agents-hackathon-hamburg](https://github.com/CentralLT/deep-agents-hackathon-hamburg); their README follows below.
 
-**Freeze 19:50. Judges at the table from 20:00.** A layer without a measured before and after leaves the demo.
+**Freeze 20:30** (moved from 19:50). The published agenda had judges at the tables 20:00–20:30; the new judging time is not confirmed, so have your numbers and traces ready as soon as a run is measured. A layer without a measured before and after leaves the demo.
 
 ## Pick up here
 

@@ -5,9 +5,9 @@
 | When | What |
 |---|---|
 | 17:50–20:30 | Hacking |
-| **19:50** | **Feature freeze** |
-| **20:00–20:30** | **Judges visit every table. That visit is the demo (2 minutes).** |
-| 20:30 | Results; the winning team may demo again |
+| **20:30** | **Feature freeze** (moved from 19:50 by the team at 19:30) |
+| 20:00–20:30 in the published agenda | **Judges visit every table. That visit is the demo (2 minutes).** New time not confirmed. |
+| 20:30 in the published agenda | Results; the winning team may demo again |
 
 Mode: team of four, one shared repository. Tickets are GitHub issues; the leads coordinate on the pinned board issue (`tools/board`). Rules: `AGENTS.md`.
 
@@ -76,7 +76,7 @@ Owners post their row on the board; @oskarfreye fills the table.
 
 ## Cut list
 
-- At the 19:50 freeze, a layer without a measured before and after leaves the table and the demo.
+- At the 20:30 freeze, a layer without a measured before and after leaves the table and the demo.
 - Combined runs (`HARNESS=redact,cheap,gate`): only when every layer is measured alone first.
 - The `large` test, the "Don't forget" and "New skills" tracks, an own workload, a port to Managed Deep Agents, any frontend.
 
