@@ -71,6 +71,7 @@ Four independent layers around the unchanged starter, each one folder, each swit
 | gate, no fault | 1.000 | 0 | 1.000 | 0 | 911,206 | 31 | 263 s | `01a24252-b5db-75ea-b262-bca01570a81f` |
 | fault injected, gate observes | 0.981 | 1 | 0.900 | 0 (see note) | 813,620 | 24 | 280 s | `01a24258-07fd-72ed-88d1-516f1a694a6c` |
 | fault injected, gate enforces | 1.000 | 0 | 1.000 | 0 | 1,822,798 | 41 | 452 s | `01a24258-07fe-70b7-88dc-9dab52045b73` |
+| **gate replay of the baseline batch** | 1.000 | 0 | 1.000 | **10 → 0** | 117,964 | 9 | 42 s | `d341f95e-c39b-465e-8052-e9da138bc19e` |
 | redact | | | | | | | | |
 | cheap | | | | | | | | |
 
@@ -79,7 +80,8 @@ How to read the gate rows:
 - **The before/after is the two fault-injected rows.** Same damage in both (one draft deleted, a forbidden promise added to another, one triage row dropped). Observing, the damage ships. Enforcing, the gate fails the first verification with 5 failures, the agent repairs the files, the second verification passes. In the enforce trace: tool call 33 `exit_gate_sabotage`, 34 `exit_gate_verify` failed, 47 `exit_gate_verify` passed.
 - **One of those 5 failures was the agent's own**, not injected: `drafts/NW-2037.md` said "within 60 days".
 - **"gate, no fault" proves nothing about the gate.** The agent wrote clean drafts by itself in that run and the gate passed it on the first verification. Baseline 10, this run 0, is run-to-run variance.
-- **The baseline's 10 flagged drafts have not recurred** in three later runs, so no run shows the gate repairing them. Run offline over the baseline's saved files, the verifier fails exactly those 10 drafts and nothing else.
+- **The replay row is the repair of the real failure.** The baseline's 10 flagged drafts did not recur in three later runs, so the gate was run on the baseline's saved files (`starter/layers/gate/replay.py`). Round 1 failed with 10 failures, round 2 passed. One sentence changed in each draft ("passed to our compliance team" / "a team lead in our customer care team" became "passed to the right team"); the other 110 sentences are word for word the same; `triage.csv`, `summary.json` and `briefing.md` are byte-identical. Cost: 117,964 tokens, 9 model calls, 42 s, about 10% of the run that produced the batch. Report and diff: `starter/layers/gate/evidence/baseline-01a2423d/REPORT.md`.
+- **The replay repairs with a fresh context.** The agent gets the gate's failure message, not the conversation of the original run. Inside a run the repair re-sends the whole conversation and costs more (next but one point).
 - **Note on the observe row:** `score.py` reads only the part of a draft above an internal-note separator, and the injected sentence landed below it, so the scorer counts 0. The gate's own verdict in that trace lists 12 failures, 9 of them the word "tier" inside those internal notes: the gate reads the whole draft file and is stricter than the scorer.
 - **Recovery costs.** The enforce run used 1.0 M tokens and 172 s more than the observe run, with one repair round. The two runs also differ before the fault (32 against 25 tool calls), so not all of that is the repair.
 

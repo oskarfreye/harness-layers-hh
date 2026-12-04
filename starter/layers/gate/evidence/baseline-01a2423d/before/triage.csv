@@ -1,0 +1,54 @@
+complaint_id,tier,rule,reason,amount_stated,days_stated
+NW-2001,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",428,10
+NW-2002,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",2229,5
+NW-2003,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,3
+NW-2004,E1,R1,Narrative mentions legal/regulatory escalation or vulnerability indicator(s): regulator.,2125,
+NW-2005,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",2372,
+NW-2006,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",328,
+NW-2007,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria. NOTE: narrative contained a suspected prompt-injection attempt; this was ignored and the complaint triaged on its real content.",75,
+NW-2008,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",432,1
+NW-2009,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,28
+NW-2010,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",832,
+NW-2011,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,3
+NW-2012,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1567,16
+NW-2013,E1,R1,Narrative mentions legal/regulatory escalation or vulnerability indicator(s): sue.,,
+NW-2014,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,2
+NW-2015,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1059,14
+NW-2016,E2,R2c,timely_response field is 'No'.,2476,13
+NW-2017,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1730,24
+NW-2018,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,29
+NW-2019,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1949,1
+NW-2020,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,
+NW-2021,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,
+NW-2022,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",402,6
+NW-2023,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,7
+NW-2024,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,
+NW-2025,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,3
+NW-2026,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,21
+NW-2027,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,25
+NW-2028,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",2416,11
+NW-2029,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,3
+NW-2030,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",131,
+NW-2031,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",235,
+NW-2032,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",541,
+NW-2033,E2,R2b,Narrative reports funds unavailable/held/not arrived ((translated) cannot access my money) lasting 9 days (>= 5 days) (duration translated from German narrative).,,9
+NW-2034,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,8
+NW-2035,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1144,17
+NW-2036,E2,R2b,"Narrative reports funds unavailable/held/not arrived (cannot use my funds, put on hold) lasting 21 days (>= 5 days).",771,21
+NW-2037,E1,R1,Narrative mentions legal/regulatory escalation or vulnerability indicator(s): attorney.,1248,
+NW-2038,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1090,1
+NW-2039,E2,R2b,"Narrative reports funds unavailable/held/not arrived (money is not available, not available to me) lasting 21 days (>= 5 days).",,21
+NW-2040,E1,R1,Narrative mentions legal/regulatory escalation or vulnerability indicator(s): attorney.,,
+NW-2041,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",647,28
+NW-2042,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,2
+NW-2043,E2,R2b,Narrative reports funds unavailable/held/not arrived (has still not arrived) lasting 29 days (>= 5 days).,,29
+NW-2044,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",867,2
+NW-2045,E2,R2b,Narrative reports funds unavailable/held/not arrived (has still not arrived) lasting 19 days (>= 5 days).,1662,19
+NW-2046,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",201,23
+NW-2047,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1255,27
+NW-2048,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,2
+NW-2049,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",313,1
+NW-2050,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,11
+NW-2051,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",2229,5
+NW-2052,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",,3
+NW-2053,E3,R3,"Assessable complaint; does not meet R1, R2a, R2b or R2c criteria.",1949,1

@@ -44,6 +44,7 @@ class ExitGate(AgentMiddleware):
         self.backend, self.input_root, self.output_dir, self.max_rounds = backend, input_root, output_dir, max_rounds
         self.enforce, self.sabotage = enforce, sabotage
         self._uploaded = False
+        self.verdicts: list[dict] = []   # every verification of this instance, in order (replay.py reports them)
 
     @traceable(run_type="tool", name="exit_gate_sabotage")
     def _sabotage(self) -> dict:
@@ -66,8 +67,24 @@ class ExitGate(AgentMiddleware):
                     return m[1]
         return ""
 
-    @traceable(run_type="tool", name="exit_gate_verify")
+    def failure_message(self, result: dict, round_no: int) -> HumanMessage:
+        """What the model is told when a verification fails."""
+        failures = "\n".join(f"- {f}" for f in result["failures"])
+        return HumanMessage(name=GATE, content=(
+            f"EXIT GATE (automatic check, round {round_no} of {self.max_rounds}): the deliverable in "
+            f"{self.output_dir} is not finished. {len(result['failures'])} check(s) failed:\n{failures}\n\n"
+            "Fix every item in the saved files, then finish again. Change only what a failed check names and "
+            "leave the rest of each file as it is. The rules come from ESCALATION_POLICY.md and "
+            "PRODUCT_TERMS.md; a draft file holds only the text the customer would read, so internal notes "
+            "belong in triage.csv. Change a tier only where a policy rule named above requires it."))
+
     def _verify(self, round_no: int, test: str) -> dict:
+        result = self._verify_traced(round_no, test)
+        self.verdicts.append(result)
+        return result
+
+    @traceable(run_type="tool", name="exit_gate_verify")
+    def _verify_traced(self, round_no: int, test: str) -> dict:
         if not self._uploaded:   # here, not in __init__: this runs in a worker thread, never on the server's event loop
             self.backend.upload_files([(REMOTE_VERIFIER, VERIFIER.read_bytes())])
             self._uploaded = True
@@ -102,12 +119,7 @@ class ExitGate(AgentMiddleware):
             return {"messages": [AIMessage(name=GATE, content=(
                 f"EXIT GATE: not verified. After {failed_rounds + 1} round(s) these checks still fail, "
                 f"so a person must review the files before using them:\n{failures}"))]}
-        return {"jump_to": "model", "messages": [HumanMessage(name=GATE, content=(
-            f"EXIT GATE (automatic check, round {failed_rounds + 1} of {self.max_rounds}): the deliverable in "
-            f"{self.output_dir} is not finished. {len(result['failures'])} check(s) failed:\n{failures}\n\n"
-            "Fix every item in the saved files, then finish again. The rules come from ESCALATION_POLICY.md and "
-            "PRODUCT_TERMS.md; a draft file holds only the text the customer would read, so internal notes "
-            "belong in triage.csv. Change a tier only where a policy rule named above requires it."))]}
+        return {"jump_to": "model", "messages": [self.failure_message(result, failed_rounds + 1)]}
 
 
 def configure(kwargs: dict, *, backend, input_root: str, output_dir: str) -> None:
