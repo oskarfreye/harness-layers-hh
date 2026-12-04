@@ -16,6 +16,7 @@ from deepagents.backends.langsmith import LangSmithSandbox    # sandbox = file s
 from langchain_core.runnables import RunnableConfig
 from langgraph_sdk.runtime import ServerRuntime
 
+import layers                                                # switchable harness layers (HARNESS=...)
 from sandbox_setup import INPUTS, OUTPUTS, ensure_setup, get_or_create_sandbox, model_name
 
 PROMPT_FILE = Path(__file__).resolve().parent / "prompts" / "system.md"
@@ -36,8 +37,10 @@ async def agent(config: RunnableConfig, runtime: ServerRuntime):
     sandbox = await asyncio.to_thread(get_or_create_sandbox)
     backend = LangSmithSandbox(sandbox=sandbox)
     await asyncio.to_thread(ensure_setup, backend)            # no-op once the sandbox is set up
-    return create_deep_agent(
+    kwargs = dict(
         model=model_name(),                                   # DEEPAGENT_MODEL in .env, or the default
         system_prompt=system_prompt(thread_id),
         backend=backend,                                      # gives the agent file tools + `execute`
     )
+    layers.apply(kwargs, backend=backend, input_root=INPUTS, output_dir=f"{OUTPUTS}/{thread_id}")
+    return create_deep_agent(**kwargs)

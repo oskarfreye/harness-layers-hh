@@ -18,8 +18,9 @@ from deepagents import create_deep_agent                     # the agent harness
 from deepagents.backends.langsmith import LangSmithSandbox    # sandbox = file system + shell
 from langgraph.checkpoint.memory import InMemorySaver         # remembers the conversation
 
-from sandbox_setup import (INPUTS, LOCAL_OUTPUTS, download_outputs, ensure_setup, get_or_create_sandbox,
-                           load_env, model_name, trace_location)
+import layers                                                 # switchable harness layers (HARNESS=...)
+from sandbox_setup import (INPUTS, LOCAL_OUTPUTS, OUTPUTS, download_outputs, ensure_setup,
+                           get_or_create_sandbox, load_env, model_name, trace_location)
 from graph import system_prompt                               # same prompt as in Studio
 
 HERE = Path(__file__).resolve().parent
@@ -60,10 +61,15 @@ def main() -> None:
     backend = LangSmithSandbox(sandbox=get_or_create_sandbox())
     ensure_setup(backend)
     thread_id = str(uuid.uuid4())
-    agent = create_deep_agent(model=model_name(), system_prompt=system_prompt(thread_id),
-                              backend=backend, checkpointer=InMemorySaver())
-    local_dir = LOCAL_OUTPUTS / f"{datetime.now():%H%M%S}-{label}"
+    kwargs = dict(model=model_name(), system_prompt=system_prompt(thread_id),
+                  backend=backend, checkpointer=InMemorySaver())
+    layers.apply(kwargs, backend=backend, input_root=INPUTS, output_dir=f"{OUTPUTS}/{thread_id}")
+    agent = create_deep_agent(**kwargs)
+    on = layers.enabled()
+    # Saved under the thread ID, like Studio runs, so `score.py <thread_id> <test> --trace` finds the trace.
+    local_dir = LOCAL_OUTPUTS / thread_id
     print(f"Sandbox {backend.id}, thread {thread_id}. Type `exit` to stop.")
+    print(f"Layers: {', '.join(on) or 'none (baseline)'}. Started {datetime.now():%H:%M:%S}.")
     print(f"Traces: {trace_location()}, runs named {team}:{label}:turn<n>.")
 
     turn = 0
@@ -71,7 +77,8 @@ def main() -> None:
         turn += 1
         config = {"configurable": {"thread_id": thread_id},
                   "run_name": f"{team}:{label}:turn{turn}",            # name in the trace list
-                  "tags": [team, label], "metadata": {"team": team, "label": label, "turn": turn}}
+                  "tags": [team, label, *(f"layer:{name}" for name in on)],
+                  "metadata": {"team": team, "label": label, "turn": turn, "harness": ",".join(on) or "baseline"}}
         try:
             run_turn(agent, text, config)
         except Exception as exc:  # noqa: BLE001 - e.g. a rate limit: keep the conversation
