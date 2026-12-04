@@ -30,6 +30,21 @@ GATE_SABOTAGE=1 LABEL=gate-enforce-sabotage ./run.sh gate messy                 
 
 Measured results and how to read them: `HACKATHON.md`, section Results.
 
+## Demo in LangSmith Studio (about 45 seconds)
+
+```bash
+cd starter && uv run langgraph dev
+```
+
+1. In Chrome open `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024`.
+2. Pick the assistant **`gate_replay`**, start a new thread, send `Check the saved batch.`
+3. The chat shows the gate's message (`EXIT GATE … 10 check(s) failed`), the agent reading the 10 drafts and fixing one sentence in each, and its summary.
+4. In the Trace panel: `exit_gate_verify` (failed, 10 failures) at the start, `exit_gate_verify` (passed) at the end.
+
+Every new thread starts from the same saved batch, so the demo can be repeated. Measured through the local Agent Server (run `01a24273-a13a-70a0-9e51-e34105642f46`): 46 s, 128,506 tokens, 9 model calls; the files it produced are identical to `evidence/baseline-01a2423d/after/`.
+
+The gate also works on the normal assistant: put `HARNESS=gate` in `starter/.env`, restart `langgraph dev`, pick `complaint_desk`. A full run there takes about 5 minutes.
+
 ## Regression cases, no model call
 
 ```bash
@@ -54,6 +69,8 @@ The repair agent starts with a fresh context: the gate's failure message, not th
 ## Still weak
 
 - The wording check is a keyword list and has been wrong once: it flagged the customer's 60-day dispute window as a promised timeline, and the repair removed a correct sentence from a draft (run `01a24258-07fe`). That case is fixed and is the first regression case in `test_verify.py`; others like it are likely.
+- The wording rules are tested phrases, not an understanding of the policy. "Card transactions can be disputed within 60 days" was still flagged after the first fix and needed its own case.
+- The repair of the baseline batch did not need a model: replacing two literal phrases gives the same ten drafts. The replay shows a real failure detected and repaired, not that an LLM was necessary for this edit.
 - It reads the whole draft file, so an internal note inside a draft fails it. `score.py` ignores such notes.
 - A repair round inside a run is expensive, because the whole conversation is sent again: the run with one repair round used 1.0 M tokens more than the run without. The replay, with a fresh context, repaired 10 drafts for 0.12 M. The gate does not yet hand the repair to a fresh-context subagent inside a run. A repair subagent with a fresh context would be cheaper.
 - It checks two policy rules that need no judgement (R4, R2c). A wrong E1 or E3 passes.

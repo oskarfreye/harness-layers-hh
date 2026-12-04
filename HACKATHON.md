@@ -59,7 +59,7 @@ Four independent layers around the unchanged starter, each one folder, each swit
 
 1. **The problem.** The baseline has no verification outside the prompt and no limits, and the `messy` file holds a prompt injection (NW-2007) and a card number plus SSN (NW-2021).
 2. **What we changed.** One line, `HARNESS=gate,redact,cheap`, and the four folders in `starter/layers/` and `starter/evals/`.
-3. **Before and after.** Lead with the gate replay: the baseline's own 10 drafts that name the internal team, repaired to 0, with one draft's diff on screen (`starter/layers/gate/evidence/baseline-01a2423d/REPORT.md`), triage byte-identical, 118 k tokens. Then the results table for the other layers, each against the same baseline. Open the baseline trace and the replay trace and point at `exit_gate_verify` failing, then passing.
+3. **Before and after.** Lead with the gate replay: the baseline's own 10 drafts that name the internal team, repaired to 0, with one draft's diff on screen (`starter/layers/gate/evidence/baseline-01a2423d/REPORT.md`), triage byte-identical, 118 k tokens. Then the results table for the other layers, each against the same baseline. Open the baseline trace and the replay trace and point at `exit_gate_verify` failing, then passing. Live option, 45 seconds: Studio, assistant `gate_replay`, send "Check the saved batch." (`starter/layers/gate/README.md`).
 4. **Does it still work?** The tier accuracy column, and the evaluation's verdict on the baseline and on the broken agent.
 5. **What is still weak.** One honest sentence.
 

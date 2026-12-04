@@ -1,7 +1,8 @@
 {
   "dependencies": ["."],
   "graphs": {
-    "complaint_desk": "./graph.py:agent"
+    "complaint_desk": "./graph.py:agent",
+    "gate_replay": "./layers/gate/studio.py:agent"
   },
   "env": ".env"
 }
