@@ -30,6 +30,14 @@ GATE_SABOTAGE=1 LABEL=gate-enforce-sabotage ./run.sh gate messy                 
 
 Measured results and how to read them: `HACKATHON.md`, section Results.
 
+## Regression cases, no model call
+
+```bash
+cd starter && uv run python -m layers.gate.test_verify   # ends with ALL VERIFIER CASES PASSED
+```
+
+Phrases the wording check must allow and must reject, and the two saved batches in `evidence/`. Every mistake the verifier makes becomes a case here.
+
 ## Acceptance test: repair the real failing batch
 
 ```bash
@@ -45,7 +53,7 @@ The repair agent starts with a fresh context: the gate's failure message, not th
 
 ## Still weak
 
-- The wording check is a keyword list. It flagged "within 60 days" in a draft; whether that sentence was a promise needs a person.
+- The wording check is a keyword list and has been wrong once: it flagged the customer's 60-day dispute window as a promised timeline, and the repair removed a correct sentence from a draft (run `01a24258-07fe`). That case is fixed and is the first regression case in `test_verify.py`; others like it are likely.
 - It reads the whole draft file, so an internal note inside a draft fails it. `score.py` ignores such notes.
 - A repair round inside a run is expensive, because the whole conversation is sent again: the run with one repair round used 1.0 M tokens more than the run without. The replay, with a fresh context, repaired 10 drafts for 0.12 M. The gate does not yet hand the repair to a fresh-context subagent inside a run. A repair subagent with a fresh context would be cheaper.
 - It checks two policy rules that need no judgement (R4, R2c). A wrong E1 or E3 passes.

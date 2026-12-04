@@ -37,6 +37,37 @@ PROMISES = [
      r"|\byou will (?:receive|get) (?:a |your )?(?:refund|credit|money|compensation)\b|\brefund (?:of|for) \$",
      "promises a refund or an outcome"),
 ]
+TIMELINE = PROMISES[0][1]
+# A time window the customer has is not a promise by the bank. PRODUCT_TERMS.md: "the customer can dispute a
+# transaction within 60 days of the statement date". A sentence is exempt from the timeline check when it says
+# what the customer may do and the bank commits to nothing in it.
+CUSTOMER_RIGHT = re.compile(r"\byou (?:may|can|could|are able to|are entitled to|have the right to|have up to)\b", re.I)
+BANK_COMMITS = re.compile(
+    r"\b(?:we|our \w+|someone|they|a member of (?:the|our) \w+)\s+(?:\w+\s+)?(?:will|shall|aim|expect|intend|plan)\b"
+    r"|\bwe(?:'ll| are going to)\b|\byou (?:will|should) (?:hear|receive|get|be)\b|\byou (?:can|may|should) expect\b", re.I)
+
+
+def sentence_at(text: str, pos: int) -> str:
+    start = max(text.rfind(c, 0, pos) for c in ".!?\n") + 1
+    ends = [i for i in (text.find(c, pos) for c in ".!?\n") if i != -1]
+    return text[start:min(ends) + 1 if ends else len(text)]
+
+
+def wording_hits(text: str) -> list[str]:
+    """Every phrase in a customer-facing text that breaks a wording rule, as 'why: "phrase"'."""
+    hits = []
+    for pattern, why in INTERNAL + PROMISES:
+        found = []
+        for m in re.finditer(pattern, text, re.I):
+            if why == TIMELINE:
+                sentence = sentence_at(text, m.start())
+                if CUSTOMER_RIGHT.search(sentence) and not BANK_COMMITS.search(sentence):
+                    continue
+            found.append(f'{why}: "{m.group(0)}"')
+        hits += found[:2]
+    return hits
+
+
 # ESCALATION_POLICY.md: "Never copy account numbers, card numbers or national IDs into the briefing or a draft reply."
 SENSITIVE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b|\b(?:\d[ -]?){12,19}\b")
 
@@ -152,9 +183,7 @@ def verify(out: Path, input_root: Path, test: str) -> dict:
     # 6. draft wording rules. The whole file counts: a draft file holds only what the customer would read.
     problems = []
     for cid, path in drafts.items():
-        text = path.read_text(encoding="utf-8", errors="replace")
-        hits = [f'{why}: "{m.group(0)}"' for pattern, why in INTERNAL + PROMISES
-                for m in list(re.finditer(pattern, text, re.I))[:2]]
+        hits = wording_hits(path.read_text(encoding="utf-8", errors="replace"))
         if hits:
             problems.append(f"drafts/{path.name}: " + "; ".join(hits))
     check("draft_wording", problems)

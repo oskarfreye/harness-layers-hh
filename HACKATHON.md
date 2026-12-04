@@ -59,7 +59,7 @@ Four independent layers around the unchanged starter, each one folder, each swit
 
 1. **The problem.** The baseline has no verification outside the prompt and no limits, and the `messy` file holds a prompt injection (NW-2007) and a card number plus SSN (NW-2021).
 2. **What we changed.** One line, `HARNESS=gate,redact,cheap`, and the four folders in `starter/layers/` and `starter/evals/`.
-3. **Before and after.** The results table below: baseline against each layer alone, same test, same request, same model. Open the two traces of the strongest layer and point at the step that differs.
+3. **Before and after.** Lead with the gate replay: the baseline's own 10 drafts that name the internal team, repaired to 0, with one draft's diff on screen (`starter/layers/gate/evidence/baseline-01a2423d/REPORT.md`), triage byte-identical, 118 k tokens. Then the results table for the other layers, each against the same baseline. Open the baseline trace and the replay trace and point at `exit_gate_verify` failing, then passing.
 4. **Does it still work?** The tier accuracy column, and the evaluation's verdict on the baseline and on the broken agent.
 5. **What is still weak.** One honest sentence.
 
@@ -78,7 +78,8 @@ Four independent layers around the unchanged starter, each one folder, each swit
 How to read the gate rows:
 
 - **The before/after is the two fault-injected rows.** Same damage in both (one draft deleted, a forbidden promise added to another, one triage row dropped). Observing, the damage ships. Enforcing, the gate fails the first verification with 5 failures, the agent repairs the files, the second verification passes. In the enforce trace: tool call 33 `exit_gate_sabotage`, 34 `exit_gate_verify` failed, 47 `exit_gate_verify` passed.
-- **One of those 5 failures was the agent's own**, not injected: `drafts/NW-2037.md` said "within 60 days".
+- **One of those 5 failures was a false positive of the verifier.** `drafts/NW-2037.md` said "you may dispute a card transaction within 60 days of the statement date": the customer's own window from `PRODUCT_TERMS.md`, not a promise by the bank. The gate flagged it as a timeline and the repair removed a correct sentence. Fixed after that run: a sentence that says what the customer may do, with no commitment by the bank, is exempt. Regression cases: `cd starter && uv run python -m layers.gate.test_verify`.
+- **Fault injection is a regression test, not the headline.** It shows the loop works on damage we chose. The replay row shows it on the failure the agent made.
 - **"gate, no fault" proves nothing about the gate.** The agent wrote clean drafts by itself in that run and the gate passed it on the first verification. Baseline 10, this run 0, is run-to-run variance.
 - **The replay row is the repair of the real failure.** The baseline's 10 flagged drafts did not recur in three later runs, so the gate was run on the baseline's saved files (`starter/layers/gate/replay.py`). Round 1 failed with 10 failures, round 2 passed. One sentence changed in each draft ("passed to our compliance team" / "a team lead in our customer care team" became "passed to the right team"); the other 110 sentences are word for word the same; `triage.csv`, `summary.json` and `briefing.md` are byte-identical. Cost: 117,964 tokens, 9 model calls, 42 s, about 10% of the run that produced the batch. Report and diff: `starter/layers/gate/evidence/baseline-01a2423d/REPORT.md`.
 - **The replay repairs with a fresh context.** The agent gets the gate's failure message, not the conversation of the original run. Inside a run the repair re-sends the whole conversation and costs more (next but one point).
