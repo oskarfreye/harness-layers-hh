@@ -3,7 +3,8 @@
     uv run python -m layers.cheap.cost <run_id> [<run_id> ...]     # e.g. baseline and cheap
 
 Tokens are not cost: a cheap model may use more tokens for less money. Prices are Anthropic list
-prices in $ per 1M tokens (input, output); cache reads cost 0.1x input, cache writes 1.25x input.
+prices in $ per 1M tokens (input, output), https://www.anthropic.com/pricing; cache reads cost 0.1x
+input, cache writes 1.25x input. The last line is LangSmith's own total_cost for the run, as a check.
 """
 from __future__ import annotations
 
@@ -74,6 +75,8 @@ def report(run_id: str) -> None:
               + (f"{cost:>9.3f}" if p else f"{'?':>9}"))
     print(f"{'total':32}{sum(m['calls'] for m in per.values()):>6}"
           f"{sum(m['input'] for m in per.values()):>11,}{'':>11}{sum(m['output'] for m in per.values()):>9,}{total:>9.3f}")
+    ls_cost = getattr(root, "total_cost", None)   # second source: LangSmith's own cost for the run
+    print(f"{'LangSmith total_cost':32}{'':>37}" + (f"{float(ls_cost):>9.3f}" if ls_cost is not None else f"{'n/a':>9}"))
 
 
 if __name__ == "__main__":
