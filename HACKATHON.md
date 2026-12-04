@@ -67,7 +67,7 @@ Four independent layers around the unchanged starter, each one folder, each swit
 
 | Run | Tier accuracy | Draft flags | Sensitive files | Tokens | Model calls | Time | Run ID |
 |---|---|---|---|---|---|---|---|
-| baseline | | | | | | | |
+| baseline | 1.000 | 10 of 10 drafts name the internal team (`tier_or_reason`) | 0 | 1,156,636 | 36 | 317 s | `01a2423d-c789-7637-943b-d0763a677b5b` |
 | gate | | | | | | | |
 | redact | | | | | | | |
 | cheap | | | | | | | |

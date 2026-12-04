@@ -8,7 +8,7 @@ Every folder has exactly one owner. An owner is a person: their lead session and
 
 | Area | Owner | Folders and files |
 |---|---|---|
-| Wiring, run script, docs | @oskarfreye | `starter/layers/__init__.py`, `starter/graph.py`, `starter/agent.py`, `starter/run.sh`, `starter/BASELINE_TASK.md`, `HACKATHON.md`, `AGENTS.md`, `tools/` |
+| Wiring, run script, docs | @oskarfreye | `starter/layers/__init__.py`, `starter/graph.py`, `starter/agent.py`, `starter/run.sh`, `starter/BASELINE_TASK.md`, `README.md`, `HACKATHON.md`, `AGENTS.md`, `tools/` |
 | Exit gate | assignee of #2 | `starter/layers/gate/` |
 | Redaction firewall | assignee of #3 | `starter/layers/redact/` |
 | Cheap drafting | assignee of #4 | `starter/layers/cheap/` |
