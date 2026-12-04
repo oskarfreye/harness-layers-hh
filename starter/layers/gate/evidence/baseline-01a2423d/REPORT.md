@@ -1,6 +1,6 @@
 # Gate replay: baseline-01a2423d
 
-The saved batch in `before/` (messy test), repaired by the exit gate. Model `anthropic:claude-sonnet-5`, run `25559dd0-17c8-4279-8b11-6fb22f16848f` (`exe008:gate-replay-baseline-01a2423d`), thread `7655cd74-aaa0-4773-a182-0bc726643b16`.
+The saved batch in `before/` (messy test), repaired by the exit gate. Model `anthropic:claude-sonnet-5`, run `d341f95e-c39b-465e-8052-e9da138bc19e` (`exe008:gate-replay-baseline-01a2423d`), thread `3354ba9f-9424-4247-b94b-b576d3f998d1`.
 
 ## Gate verdicts
 
@@ -38,7 +38,7 @@ The saved batch in `before/` (messy test), repaired by the exit gate. Model `ant
 
 | Tokens in | Tokens out | Model calls | Tool calls | Time |
 |---|---|---|---|---|
-| 116,181 | 5,137 | 8 | 31 | 49 s |
+| 114,307 | 3,657 | 9 | 20 | 42 s |
 
 Tokens are summed from the model responses of the repair run. Time includes both verifications.
 
