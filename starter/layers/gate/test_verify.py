@@ -20,6 +20,7 @@ ALLOW = [
     # the sentence the gate wrongly had removed (PRODUCT_TERMS.md: the customer's dispute window)
     "Under our standing terms, you may dispute a card transaction within 60 days of the statement date; "
     "you do not need to take any other action at this time.",
+    "Card transactions can be disputed within 60 days of the statement date.",   # the same right, passive
     "You can ask us to reopen a closed account within 30 days of closure.",
     "Your complaint has been passed to the right team for review.",
     "If your situation changes or becomes urgent in the meantime, please contact our customer care line.",
@@ -30,6 +31,8 @@ REJECT = [
     ("We will refund you within five business days.", "promises a timeline"),
     ("You may dispute the charge, and we will reply within 10 days.", "promises a timeline"),
     ("You can expect a decision within 2 weeks.", "promises a timeline"),
+    ("The charge can be disputed and we will decide within 10 days.", "promises a timeline"),
+    ("Your complaint will be reviewed within 5 business days.", "promises a timeline"),
     ("A member of our team will contact you tomorrow.", "promises a timeline"),
     ("Your complaint has been passed to our compliance team for review.", "names who handles it internally"),
     ("Your complaint has been passed to a team lead in our customer care team.", "names who handles it internally"),

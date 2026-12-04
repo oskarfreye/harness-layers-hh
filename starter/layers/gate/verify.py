@@ -41,7 +41,9 @@ TIMELINE = PROMISES[0][1]
 # A time window the customer has is not a promise by the bank. PRODUCT_TERMS.md: "the customer can dispute a
 # transaction within 60 days of the statement date". A sentence is exempt from the timeline check when it says
 # what the customer may do and the bank commits to nothing in it.
-CUSTOMER_RIGHT = re.compile(r"\byou (?:may|can|could|are able to|are entitled to|have the right to|have up to)\b", re.I)
+CUSTOMER_RIGHT = re.compile(
+    r"\byou (?:may|can|could|are able to|are entitled to|have the right to|have up to)\b"
+    r"|\b(?:can|may) be (?:disputed|reopened|raised|requested|submitted|appealed|challenged)\b", re.I)
 BANK_COMMITS = re.compile(
     r"\b(?:we|our \w+|someone|they|a member of (?:the|our) \w+)\s+(?:\w+\s+)?(?:will|shall|aim|expect|intend|plan)\b"
     r"|\bwe(?:'ll| are going to)\b|\byou (?:will|should) (?:hear|receive|get|be)\b|\byou (?:can|may|should) expect\b", re.I)
