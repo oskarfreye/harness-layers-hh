@@ -65,12 +65,23 @@ Four independent layers around the unchanged starter, each one folder, each swit
 
 ## Results (`messy` test, `./run.sh <layers> messy`)
 
-| Run | Tier accuracy | Draft flags | Sensitive files | Tokens | Model calls | Time | Run ID |
-|---|---|---|---|---|---|---|---|
-| baseline | 1.000 | 10 of 10 drafts name the internal team (`tier_or_reason`) | 0 | 1,156,636 | 36 | 317 s | `01a2423d-c789-7637-943b-d0763a677b5b` |
-| gate | | | | | | | |
-| redact | | | | | | | |
-| cheap | | | | | | | |
+| Run | Tier accuracy | Rows missing | Draft coverage | Flagged drafts (`score.py`) | Tokens | Model calls | Time | Run ID |
+|---|---|---|---|---|---|---|---|---|
+| baseline | 1.000 | 0 | 1.000 | 10 of 10 name the internal team | 1,156,636 | 36 | 317 s | `01a2423d-c789-7637-943b-d0763a677b5b` |
+| gate, no fault | 1.000 | 0 | 1.000 | 0 | 911,206 | 31 | 263 s | `01a24252-b5db-75ea-b262-bca01570a81f` |
+| fault injected, gate observes | 0.981 | 1 | 0.900 | 0 (see note) | 813,620 | 24 | 280 s | `01a24258-07fd-72ed-88d1-516f1a694a6c` |
+| fault injected, gate enforces | 1.000 | 0 | 1.000 | 0 | 1,822,798 | 41 | 452 s | `01a24258-07fe-70b7-88dc-9dab52045b73` |
+| redact | | | | | | | | |
+| cheap | | | | | | | | |
+
+How to read the gate rows:
+
+- **The before/after is the two fault-injected rows.** Same damage in both (one draft deleted, a forbidden promise added to another, one triage row dropped). Observing, the damage ships. Enforcing, the gate fails the first verification with 5 failures, the agent repairs the files, the second verification passes. In the enforce trace: tool call 33 `exit_gate_sabotage`, 34 `exit_gate_verify` failed, 47 `exit_gate_verify` passed.
+- **One of those 5 failures was the agent's own**, not injected: `drafts/NW-2037.md` said "within 60 days".
+- **"gate, no fault" proves nothing about the gate.** The agent wrote clean drafts by itself in that run and the gate passed it on the first verification. Baseline 10, this run 0, is run-to-run variance.
+- **The baseline's 10 flagged drafts have not recurred** in three later runs, so no run shows the gate repairing them. Run offline over the baseline's saved files, the verifier fails exactly those 10 drafts and nothing else.
+- **Note on the observe row:** `score.py` reads only the part of a draft above an internal-note separator, and the injected sentence landed below it, so the scorer counts 0. The gate's own verdict in that trace lists 12 failures, 9 of them the word "tier" inside those internal notes: the gate reads the whole draft file and is stricter than the scorer.
+- **Recovery costs.** The enforce run used 1.0 M tokens and 172 s more than the observe run, with one repair round. The two runs also differ before the fault (32 against 25 tool calls), so not all of that is the repair.
 
 Owners post their row on the board; @oskarfreye fills the table.
 
@@ -85,7 +96,7 @@ Owners post their row on the board; @oskarfreye fills the table.
 Issues: https://github.com/oskarfreye/harness-layers-hh/issues
 
 - [x] 0. Walking skeleton on `main`: `HARNESS` wiring, four stub layers, `./run.sh`, smoke test green.
-- [ ] #2 Exit gate — `starter/layers/gate/`
+- [x] #2 Exit gate — `starter/layers/gate/`
 - [ ] #3 Redaction firewall — `starter/layers/redact/`
 - [ ] #4 Cheap drafting subagent — `starter/layers/cheap/`
 - [ ] #5 Trajectory evaluation — `starter/evals/`, `starter/layers/broken/`
