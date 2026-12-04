@@ -66,8 +66,11 @@ def compact_trajectory(record: dict) -> str:
 
 
 def _policy(record: dict) -> str:
-    p = TESTS / str(record.get("test")) / "ESCALATION_POLICY.md"
-    return p.read_text(encoding="utf-8") if p.exists() else "(policy file not found)"
+    out = []   # the reply wording rules live in both files: the policy's handling notes and the terms
+    for name in ("ESCALATION_POLICY.md", "PRODUCT_TERMS.md"):
+        p = TESTS / str(record.get("test")) / name
+        out.append(f"=== {name} ===\n" + (p.read_text(encoding="utf-8") if p.exists() else "(not found)"))
+    return "\n\n".join(out)
 
 
 def _drafts(record: dict, k: int = 3) -> str:
